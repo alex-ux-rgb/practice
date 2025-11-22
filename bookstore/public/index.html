@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Книжный магазин</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📚 Книжный магазин</h1>
+            <div class="auth-section" id="authSection">
+                <button id="loginBtn" class="btn btn-primary">Войти</button>
+                <button id="registerBtn" class="btn btn-secondary">Регистрация</button>
+            </div>
+            <div class="user-section" id="userSection" style="display: none;">
+                <span id="userName"></span>
+                <button id="myRentalsBtn" class="btn btn-secondary">Мои аренды</button>
+                <button id="logoutBtn" class="btn btn-danger">Выход</button>
+            </div>
+        </header>
+
+        <!-- Модальное окно входа/регистрации -->
+        <div id="authModal" class="modal">
+            <div class="modal-content">
+                <span class="close">&times;</span>
+                <h2 id="modalTitle">Вход</h2>
+                <form id="authForm">
+                    <div id="emailField" style="display: none;">
+                        <label>Email:</label>
+                        <input type="email" id="email" required>
+                    </div>
+                    <label>Имя пользователя:</label>
+                    <input type="text" id="username" required>
+                    <label>Пароль:</label>
+                    <input type="password" id="password" required>
+                    <button type="submit" class="btn btn-primary">Отправить</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Фильтры и сортировка -->
+        <div class="filters-section">
+            <h2>Каталог книг</h2>
+            <div class="filters">
+                <select id="categoryFilter">
+                    <option value="">Все категории</option>
+                </select>
+                <select id="authorFilter">
+                    <option value="">Все авторы</option>
+                </select>
+                <select id="yearFilter">
+                    <option value="">Все годы</option>
+                </select>
+                <select id="sortBy">
+                    <option value="title">Сортировка: По названию</option>
+                    <option value="author">Сортировка: По автору</option>
+                    <option value="year">Сортировка: По году</option>
+                    <option value="category">Сортировка: По категории</option>
+                </select>
+                <button id="applyFilters" class="btn btn-primary">Применить</button>
+                <button id="resetFilters" class="btn btn-secondary">Сбросить</button>
+            </div>
+        </div>
+
+        <!-- Список книг -->
+        <div class="books-grid" id="booksGrid">
+            <!-- Книги будут загружены через JavaScript -->
+        </div>
+
+        <!-- Модальное окно книги -->
+        <div id="bookModal" class="modal">
+            <div class="modal-content">
+                <span class="close">&times;</span>
+                <div id="bookDetails"></div>
+            </div>
+        </div>
+
+        <!-- Модальное окно моих аренд -->
+        <div id="rentalsModal" class="modal">
+            <div class="modal-content">
+                <span class="close">&times;</span>
+                <h2>Мои аренды</h2>
+                <div id="rentalsList"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
+

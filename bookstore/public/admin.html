@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Панель администратора - Книжный магазин</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🔧 Панель администратора</h1>
+            <div class="admin-nav">
+                <button id="booksTab" class="tab-btn active">Книги</button>
+                <button id="rentalsTab" class="tab-btn">Аренды</button>
+                <button id="remindersTab" class="tab-btn">Напоминания</button>
+                <a href="/" class="btn btn-secondary">На главную</a>
+            </div>
+        </header>
+
+        <!-- Вкладка управления книгами -->
+        <div id="booksPanel" class="panel active">
+            <div class="panel-header">
+                <h2>Управление книгами</h2>
+                <button id="addBookBtn" class="btn btn-primary">Добавить книгу</button>
+            </div>
+
+            <!-- Фильтры -->
+            <div class="filters">
+                <select id="adminCategoryFilter">
+                    <option value="">Все категории</option>
+                </select>
+                <select id="adminAuthorFilter">
+                    <option value="">Все авторы</option>
+                </select>
+                <button id="adminApplyFilters" class="btn btn-primary">Применить</button>
+                <button id="adminResetFilters" class="btn btn-secondary">Сбросить</button>
+            </div>
+
+            <!-- Список книг -->
+            <div class="admin-books-list" id="adminBooksList">
+                <!-- Книги будут загружены через JavaScript -->
+            </div>
+        </div>
+
+        <!-- Вкладка аренд -->
+        <div id="rentalsPanel" class="panel">
+            <h2>Управление арендами</h2>
+            <div class="admin-rentals-list" id="adminRentalsList">
+                <!-- Аренды будут загружены через JavaScript -->
+            </div>
+        </div>
+
+        <!-- Вкладка напоминаний -->
+        <div id="remindersPanel" class="panel">
+            <h2>Напоминания об окончании аренды</h2>
+            <button id="sendRemindersBtn" class="btn btn-primary">Отправить напоминания</button>
+            <div class="reminders-list" id="remindersList">
+                <!-- Напоминания будут загружены через JavaScript -->
+            </div>
+        </div>
+
+        <!-- Модальное окно добавления/редактирования книги -->
+        <div id="bookFormModal" class="modal">
+            <div class="modal-content">
+                <span class="close">&times;</span>
+                <h2 id="bookFormTitle">Добавить книгу</h2>
+                <form id="bookForm">
+                    <input type="hidden" id="bookId">
+                    <label>Название:</label>
+                    <input type="text" id="bookTitle" required>
+                    <label>Автор:</label>
+                    <input type="text" id="bookAuthor" required>
+                    <label>Категория:</label>
+                    <input type="text" id="bookCategory" required>
+                    <label>Год:</label>
+                    <input type="number" id="bookYear" required>
+                    <label>Цена покупки (₽):</label>
+                    <input type="number" id="bookPrice" step="0.01" required>
+                    <label>Цена аренды на 2 недели (₽):</label>
+                    <input type="number" id="bookRental2weeks" step="0.01" required>
+                    <label>Цена аренды на месяц (₽):</label>
+                    <input type="number" id="bookRentalMonth" step="0.01" required>
+                    <label>Цена аренды на 3 месяца (₽):</label>
+                    <input type="number" id="bookRental3months" step="0.01" required>
+                    <label>Статус:</label>
+                    <select id="bookStatus" required>
+                        <option value="available">Доступна</option>
+                        <option value="unavailable">Недоступна</option>
+                    </select>
+                    <label>Доступность:</label>
+                    <select id="bookAvailable" required>
+                        <option value="1">Доступна</option>
+                        <option value="0">Недоступна</option>
+                    </select>
+                    <label>Описание:</label>
+                    <textarea id="bookDescription" rows="4"></textarea>
+                    <button type="submit" class="btn btn-primary">Сохранить</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="admin.js"></script>
+</body>
+</html>
+
